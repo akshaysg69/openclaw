@@ -1,0 +1,209 @@
+rules:
+  - id: "enforce-secure-delivery-and-fallback-semantics"
+    name: "Enforce secure delivery and fallback semantics"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Mark delivery success only with concrete delivery evidence, restrict synthetic send fallbacks to explicit send actions, and keep fallback payloads minimal and sanitized."
+    llm:
+      prompt: "Mark delivery success only with concrete delivery evidence, restrict synthetic send fallbacks to explicit send actions, and keep fallback payloads minimal and sanitized."
+  - id: "enforce-stable-idempotency-and-dedupe-keys"
+    name: "Use stable idempotency and dedupe identifiers"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Generate idempotency/dedupe keys from stable per-call identifiers and production key builders (including tests) instead of hard-coded formats or instance-local counters."
+    llm:
+      prompt: "Generate idempotency/dedupe keys from stable per-call identifiers and production key builders (including tests) instead of hard-coded formats or instance-local counters."
+  - id: "validate-plugin-and-gateway-input-contracts"
+    name: "Validate plugin and gateway input/output contracts"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Runtime-validate plugin registration and session-action payloads/results with strict schemas (including closed object shapes where required), reject malformed or unknown fields, and enforce boolean result semantics."
+    llm:
+      prompt: "Runtime-validate plugin registration and session-action payloads/results with strict schemas (including closed object shapes where required), reject malformed or unknown fields, and enforce boolean result semantics."
+  - id: "enforce-plugin-scope-ownership-and-isolation"
+    name: "Enforce plugin scope ownership and isolation"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Require valid requiredScopes for privileged plugin actions/descriptors and ensure tool metadata, event streams, and side effects are constrained to the owning active plugin/registry."
+    llm:
+      prompt: "Require valid requiredScopes for privileged plugin actions/descriptors and ensure tool metadata, event streams, and side effects are constrained to the owning active plugin/registry."
+  - id: "harden-attachment-and-media-safety"
+    name: "Harden attachment and media handling"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Validate and bound attachment/media inputs (shape, symlink, size/count, MIME sniff window), block host-local attachment delivery on gateway-only channels, and sanitize user/log-facing media identifiers and errors."
+    llm:
+      prompt: "Validate and bound attachment/media inputs (shape, symlink, size/count, MIME sniff window), block host-local attachment delivery on gateway-only channels, and sanitize user/log-facing media identifiers and errors."
+  - id: "enforce-path-canonicalization-and-containment"
+    name: "Canonicalize and contain filesystem paths"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Resolve relevant paths to canonical absolute realpaths, enforce configured-root containment, and avoid path/string-prefix trust checks that allow symlink escapes."
+    llm:
+      prompt: "Resolve relevant paths to canonical absolute realpaths, enforce configured-root containment, and avoid path/string-prefix trust checks that allow symlink escapes."
+  - id: "align-apply-patch-derivation-with-executor"
+    name: "Match apply_patch derivation to executor semantics"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Parse apply_patch targets using executor-equivalent grammar and canonical sandbox path resolution so policy-evaluated paths match executed paths."
+    llm:
+      prompt: "Parse apply_patch targets using executor-equivalent grammar and canonical sandbox path resolution so policy-evaluated paths match executed paths."
+  - id: "protect-policy-evaluation-immutability"
+    name: "Make derived policy metadata immutable"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Defensively copy and freeze derived metadata (such as paths) before policy evaluation so one policy cannot mutate data consumed by others."
+    llm:
+      prompt: "Defensively copy and freeze derived metadata (such as paths) before policy evaluation so one policy cannot mutate data consumed by others."
+  - id: "sanitize-and-bound-exposed-errors"
+    name: "Sanitize externally visible errors and diagnostics"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Return stable generic client-facing errors where appropriate and never expose sensitive local paths, tokens, raw exception text, or secret-like values in user-visible outputs/logs."
+    llm:
+      prompt: "Return stable generic client-facing errors where appropriate and never expose sensitive local paths, tokens, raw exception text, or secret-like values in user-visible outputs/logs."
+  - id: "enforce-auth-and-approval-token-boundaries"
+    name: "Enforce auth and approval token checks"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Require strict authorization/identity checks and matching approval/session tokens for privileged operations, including fail-closed behavior for unknown identifiers or invalid proofs."
+    llm:
+      prompt: "Require strict authorization/identity checks and matching approval/session tokens for privileged operations, including fail-closed behavior for unknown identifiers or invalid proofs."
+  - id: "secure-command-and-cli-argument-handling"
+    name: "Harden command and CLI argument parsing"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Use canonical flag/integer parsers, reject invalid trailing/partial arguments, and enforce authorization boundaries for sensitive command forms."
+    llm:
+      prompt: "Use canonical flag/integer parsers, reject invalid trailing/partial arguments, and enforce authorization boundaries for sensitive command forms."
+  - id: "harden-ci-workflow-security-baseline"
+    name: "Apply secure CI workflow defaults"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Pin third-party actions to full commit SHAs, keep token permissions least-privilege, disable persisted checkout credentials by default, and use trusted base security hook configuration for PR evaluation."
+    llm:
+      prompt: "Pin third-party actions to full commit SHAs, keep token permissions least-privilege, disable persisted checkout credentials by default, and use trusted base security hook configuration for PR evaluation."
+  - id: "preserve-payload-and-metadata-integrity"
+    name: "Preserve payload and metadata integrity"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When transforming reply/tool payloads, preserve full objects and required metadata, only fill missing wrapper fields, and restore any temporarily patched methods on all paths."
+    llm:
+      prompt: "When transforming reply/tool payloads, preserve full objects and required metadata, only fill missing wrapper fields, and restore any temporarily patched methods on all paths."
+  - id: "maintain-runtime-config-and-context-liveness"
+    name: "Use live runtime config/context sources"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Resolve runtime-scoped config and context at call time and propagate required run/session fields through builders instead of relying on stale registration-time snapshots."
+    llm:
+      prompt: "Resolve runtime-scoped config and context at call time and propagate required run/session fields through builders instead of relying on stale registration-time snapshots."
+  - id: "normalize-identifiers-before-routing"
+    name: "Normalize identifiers before matching and dispatch"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Trim and normalize optional IDs (provider/model/thread/account/session/action) before lookups, comparisons, and routing so behavior is consistent across formats and casing."
+    llm:
+      prompt: "Trim and normalize optional IDs (provider/model/thread/account/session/action) before lookups, comparisons, and routing so behavior is consistent across formats and casing."
+  - id: "keep-channel-specific-logic-out-of-core"
+    name: "Keep channel behavior within plugin boundaries"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Implement channel-specific parsing/routing inside channel plugins and call through generic core contracts rather than hard-coding channel behavior in shared core paths."
+    llm:
+      prompt: "Implement channel-specific parsing/routing inside channel plugins and call through generic core contracts rather than hard-coding channel behavior in shared core paths."
+  - id: "enforce-safe-async-cleanup-and-error-precedence"
+    name: "Contain async failures and preserve primary errors"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Catch and log fire-and-forget/cleanup handler failures without unhandled rejections, and if cleanup also fails, surface the original primary lifecycle error."
+    llm:
+      prompt: "Catch and log fire-and-forget/cleanup handler failures without unhandled rejections, and if cleanup also fails, surface the original primary lifecycle error."
+  - id: "protect-concurrency-and-locking-correctness"
+    name: "Re-check state inside locked/concurrent operations"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "For state-dependent side effects and guarded dispatch, recompute critical predicates inside locks and clear reentrancy guard state in finally blocks."
+    llm:
+      prompt: "For state-dependent side effects and guarded dispatch, recompute critical predicates inside locks and clear reentrancy guard state in finally blocks."
+  - id: "enforce-deterministic-scheduler-and-queue-behavior"
+    name: "Keep scheduler and queue behavior deterministic"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Use stable ordering and composite ownership keys for scheduling/recovery flows, treat cleanup idempotently, and preserve once-per-run consumption semantics for queued injections."
+    llm:
+      prompt: "Use stable ordering and composite ownership keys for scheduling/recovery flows, treat cleanup idempotently, and preserve once-per-run consumption semantics for queued injections."
+  - id: "clean-up-temp-media-and-offload-artifacts"
+    name: "Always clean up temporary media artifacts"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Delete offloaded/temporary media files and clear references on all success/failure/skip paths to prevent orphaned sensitive files and stale transcript pointers."
+    llm:
+      prompt: "Delete offloaded/temporary media files and clear references on all success/failure/skip paths to prevent orphaned sensitive files and stale transcript pointers."
+  - id: "use-safe-process-and-timer-lifecycle-practices"
+    name: "Use safe process and timer lifecycle handling"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Handle process liveness errno codes explicitly, clear/replace connection timers before reconnect transitions, and unref nonessential timers so they do not hold process lifetime."
+    llm:
+      prompt: "Handle process liveness errno codes explicitly, clear/replace connection timers before reconnect transitions, and unref nonessential timers so they do not hold process lifetime."
+  - id: "prefer-shared-typed-public-apis"
+    name: "Use canonical shared helpers and public API seams"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Reuse canonical SDK/types/helpers and public import seams instead of deep imports, duplicated local contracts, or unsafe casts that mask shape drift."
+    llm:
+      prompt: "Reuse canonical SDK/types/helpers and public import seams instead of deep imports, duplicated local contracts, or unsafe casts that mask shape drift."
+  - id: "keep-docs-and-generated-artifacts-in-sync"
+    name: "Keep docs and generated outputs aligned with code"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When changing schemas, limits, or public contracts, update corresponding docs/JSDoc and regenerate required protocol/SDK artifacts in the same change."
+    llm:
+      prompt: "When changing schemas, limits, or public contracts, update corresponding docs/JSDoc and regenerate required protocol/SDK artifacts in the same change."
+  - id: "avoid-flaky-or-env-leaky-tests"
+    name: "Keep tests deterministic and production-aligned"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Avoid wall-clock assertions, isolate environment-variable dependencies, and use production builders/helpers in tests to prevent format and behavior drift."
+    llm:
+      prompt: "Avoid wall-clock assertions, isolate environment-variable dependencies, and use production builders/helpers in tests to prevent format and behavior drift."
+  - id: "optimize-hot-path-performance-safely"
+    name: "Apply safe hot-path performance patterns"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Avoid repeated expensive derivation/discovery when no consumer needs it, memoize repeated reads per evaluation, and precompile reusable hot-path regex/state."
+    llm:
+      prompt: "Avoid repeated expensive derivation/discovery when no consumer needs it, memoize repeated reads per evaluation, and precompile reusable hot-path regex/state."
+  - id: "enforce-secure-git-and-workspace-operations"
+    name: "Harden git/workspace boundary operations"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Use end-of-options when checking out untrusted refs and perform workspace permission/path mutations via validated contained handles rather than unsafe path-based operations."
+    llm:
+      prompt: "Use end-of-options when checking out untrusted refs and perform workspace permission/path mutations via validated contained handles rather than unsafe path-based operations."

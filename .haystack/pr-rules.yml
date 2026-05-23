@@ -1,0 +1,409 @@
+rules:
+  - id: "resolve-and-thread-single-snapshot"
+    name: "Resolve shared snapshots once and thread through helpers"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Resolve shared runtime/plugin metadata snapshots once at public entry points and pass the same snapshot through helper chains instead of re-resolving state."
+    llm:
+      prompt: "Resolve shared runtime/plugin metadata snapshots once at public entry points and pass the same snapshot through helper chains instead of re-resolving state."
+  - id: "use-symmetric-canonical-cache-keys"
+    name: "Use symmetric canonical cache keys"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Derive memo/cache lookup and store keys from the same canonical state inputs so reads and writes are consistent and invalidate correctly."
+    llm:
+      prompt: "Derive memo/cache lookup and store keys from the same canonical state inputs so reads and writes are consistent and invalidate correctly."
+  - id: "preserve-legacy-coverage-in-refactors"
+    name: "Preserve legacy compatibility coverage in refactors"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When introducing fast paths or replacing fallbacks, preserve required legacy compatibility behavior and contribution/owner coverage from prior paths."
+    llm:
+      prompt: "When introducing fast paths or replacing fallbacks, preserve required legacy compatibility behavior and contribution/owner coverage from prior paths."
+  - id: "prefer-required-context-parameters"
+    name: "Prefer required context parameters"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Make context parameters required when all call sites depend on them instead of optional plumbing that adds fallback branches."
+    llm:
+      prompt: "Make context parameters required when all call sites depend on them instead of optional plumbing that adds fallback branches."
+  - id: "defensively-default-optional-array-fields"
+    name: "Defensively default optional array-like fields"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "In runtime paths, default potentially missing array-like fields with safe fallbacks (for example `?? []`) to handle incomplete mocks or persisted data."
+    llm:
+      prompt: "In runtime paths, default potentially missing array-like fields with safe fallbacks (for example `?? []`) to handle incomplete mocks or persisted data."
+  - id: "keep-user-facing-text-product-generic"
+    name: "Use product-generic user-facing wording"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Use neutral product-generic language in defaults and instructions instead of domain-specific wording that is not universally applicable."
+    llm:
+      prompt: "Use neutral product-generic language in defaults and instructions instead of domain-specific wording that is not universally applicable."
+  - id: "keep-shared-sdk-contracts-product-agnostic"
+    name: "Keep shared SDK contracts product-agnostic"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Do not add product- or vendor-specific APIs to shared SDK public contracts; keep specificity in implementation modules."
+    llm:
+      prompt: "Do not add product- or vendor-specific APIs to shared SDK public contracts; keep specificity in implementation modules."
+  - id: "use-central-logging-and-error-format-helpers"
+    name: "Use shared logging and error-format helpers"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Use centralized logger and unknown-error formatting helpers in runtime/CLI paths instead of `console.*` or ad-hoc `String(err)` formatting."
+    llm:
+      prompt: "Use centralized logger and unknown-error formatting helpers in runtime/CLI paths instead of `console.*` or ad-hoc `String(err)` formatting."
+  - id: "require-runtime-tests-for-hotspot-behavior-changes"
+    name: "Require adjacent tests for hotspot runtime changes"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Behavior changes in runtime hotspot modules must include updates to adjacent tests covering the changed behavior."
+    llm:
+      prompt: "Behavior changes in runtime hotspot modules must include updates to adjacent tests covering the changed behavior."
+  - id: "enforce-explicit-scopes-for-privileged-plugin-surfaces"
+    name: "Require explicit scopes for privileged plugin surfaces"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Privileged plugin actions, commands, approvals, and write-capable descriptors must declare valid required scopes and reject malformed or unknown scope values."
+    llm:
+      prompt: "Privileged plugin actions, commands, approvals, and write-capable descriptors must declare valid required scopes and reject malformed or unknown scope values."
+  - id: "use-live-runtime-config-at-execution-time"
+    name: "Use live runtime config at execution time"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Execution-time plugin/gateway/send/hook paths must read and thread the current runtime config snapshot when available, not stale registration-time config."
+    llm:
+      prompt: "Execution-time plugin/gateway/send/hook paths must read and thread the current runtime config snapshot when available, not stale registration-time config."
+  - id: "enforce-attachment-safety-and-bounded-sniffing"
+    name: "Enforce strict attachment safety checks"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Attachment validation must reject unsafe files (including symlinks), enforce count/size/MIME limits with bounded header reads, and return structured failures instead of throwing."
+    llm:
+      prompt: "Attachment validation must reject unsafe files (including symlinks), enforce count/size/MIME limits with bounded header reads, and return structured failures instead of throwing."
+  - id: "reject-host-local-attachments-for-gateway-delivery"
+    name: "Reject host-local attachments in gateway mode"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Attachment send paths must detect gateway delivery mode and return structured failure rather than passing host-local file paths to gateway adapters."
+    llm:
+      prompt: "Attachment send paths must detect gateway delivery mode and return structured failure rather than passing host-local file paths to gateway adapters."
+  - id: "normalize-identifiers-without-lossy-coercion"
+    name: "Normalize IDs without lossy coercion"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Normalize optional identifiers consistently while preserving valid numeric identifiers (such as numeric thread IDs) rather than coercing them away."
+    llm:
+      prompt: "Normalize optional identifiers consistently while preserving valid numeric identifiers (such as numeric thread IDs) rather than coercing them away."
+  - id: "gate-plugin-side-effects-on-active-liveness"
+    name: "Gate side effects on active plugin liveness"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Before side effects, verify the owning plugin registry/runtime is active and loaded and honor global side-effect disable flags."
+    llm:
+      prompt: "Before side effects, verify the owning plugin registry/runtime is active and loaded and honor global side-effect disable flags."
+  - id: "canonicalize-and-freeze-derived-tool-paths"
+    name: "Canonicalize and freeze derived tool paths"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Derived tool paths must be canonicalized via shared sandbox-aware resolution, normalized before deduplication, and exposed as immutable hints to policy consumers."
+    llm:
+      prompt: "Derived tool paths must be canonicalized via shared sandbox-aware resolution, normalized before deduplication, and exposed as immutable hints to policy consumers."
+  - id: "hide-host-config-from-public-hook-context"
+    name: "Keep host config out of public hooks"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Do not expose raw host configuration in general plugin hook contexts; pass config only via narrowly scoped trusted internal paths."
+    llm:
+      prompt: "Do not expose raw host configuration in general plugin hook contexts; pass config only via narrowly scoped trusted internal paths."
+  - id: "validate-plugin-payloads-as-json-safe"
+    name: "Validate plugin payloads as JSON-safe values"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Validate plugin action/session payloads, replies, outputs, errors, and extension state as JSON-compatible values before persistence or wire return."
+    llm:
+      prompt: "Validate plugin action/session payloads, replies, outputs, errors, and extension state as JSON-compatible values before persistence or wire return."
+  - id: "keep-plugin-docs-aligned-to-current-api"
+    name: "Keep plugin docs aligned to current surface"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Documentation must describe only currently supported plugin APIs and accurate wire shapes/defaults/availability, not future or companion-only surfaces."
+    llm:
+      prompt: "Documentation must describe only currently supported plugin APIs and accurate wire shapes/defaults/availability, not future or companion-only surfaces."
+  - id: "preserve-reply-payload-and-metadata-on-transform"
+    name: "Preserve full reply payload and metadata"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When transforming/cloning handled replies, preserve the full payload object and metadata, synthesizing fallback text only when no reply is provided."
+    llm:
+      prompt: "When transforming/cloning handled replies, preserve the full payload object and metadata, synthesizing fallback text only when no reply is provided."
+  - id: "normalize-emotion-mode-before-branching"
+    name: "Normalize emotion mode before branching"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Normalize emotion mode with shared helpers before sanitization/routing so missing or invalid values resolve to defined behavior."
+    llm:
+      prompt: "Normalize emotion mode with shared helpers before sanitization/routing so missing or invalid values resolve to defined behavior."
+  - id: "derive-tts-routing-from-visible-directives"
+    name: "Use visible directives for TTS routing"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Make TTS routing and directive warnings from directives parsed from visible reply text, using metadata variants only for per-provider text inputs."
+    llm:
+      prompt: "Make TTS routing and directive warnings from directives parsed from visible reply text, using metadata variants only for per-provider text inputs."
+  - id: "enforce-tts-validation-per-provider-variant"
+    name: "Validate TTS limits per provider variant"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Apply empty/min/max checks to each provider-resolved text variant after provider resolution so routed variants cannot bypass limits."
+    llm:
+      prompt: "Apply empty/min/max checks to each provider-resolved text variant after provider resolution so routed variants cannot bypass limits."
+  - id: "scope-plugin-tool-metadata-by-owner"
+    name: "Scope tool metadata by plugin ownership"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Key tool metadata by both plugin and tool identity and apply metadata only when the metadata owner matches the tool owner."
+    llm:
+      prompt: "Key tool metadata by both plugin and tool identity and apply metadata only when the metadata owner matches the tool owner."
+  - id: "validate-runtime-shapes-fail-closed"
+    name: "Validate runtime shapes and fail closed"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Defensively validate runtime/persisted policy, hook, queue, and parser input shapes and deny or reject malformed values deterministically."
+    llm:
+      prompt: "Defensively validate runtime/persisted policy, hook, queue, and parser input shapes and deny or reject malformed values deterministically."
+  - id: "require-explicit-unset-for-deletion"
+    name: "Require explicit unset semantics for deletion"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Deletion of plugin/session context entries must require an explicit unset/delete signal rather than inferring deletion from missing values."
+    llm:
+      prompt: "Deletion of plugin/session context entries must require an explicit unset/delete signal rather than inferring deletion from missing values."
+  - id: "normalize-plugin-namespace-keys-consistently"
+    name: "Normalize namespace keys consistently"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Use shared key normalization for namespace set/get/clear paths so equivalent namespace forms resolve to the same entries."
+    llm:
+      prompt: "Use shared key normalization for namespace set/get/clear paths so equivalent namespace forms resolve to the same entries."
+  - id: "catch-unawaited-promises-and-cleanup-listeners"
+    name: "Contain async cleanup failures and listener leaks"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Attach catch handlers to intentional fire-and-forget async work and remove abort/listeners/timers on all settle paths to prevent unhandled rejections and leaks."
+    llm:
+      prompt: "Attach catch handlers to intentional fire-and-forget async work and remove abort/listeners/timers on all settle paths to prevent unhandled rejections and leaks."
+  - id: "unref-long-lived-timeouts"
+    name: "Unref long-lived cleanup timers"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Call `unref` on long-lived cleanup timers so pending timers do not keep processes alive unnecessarily."
+    llm:
+      prompt: "Call `unref` on long-lived cleanup timers so pending timers do not keep processes alive unnecessarily."
+  - id: "enforce-cron-compatible-scheduler-contract"
+    name: "Enforce cron-compatible scheduler payload contract"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Scheduled-turn integrations must emit only supported cron fields/modes and treat explicit unschedule failures as failures while keeping idempotent cleanup semantics."
+    llm:
+      prompt: "Scheduled-turn integrations must emit only supported cron fields/modes and treat explicit unschedule failures as failures while keeping idempotent cleanup semantics."
+  - id: "sanitize-sensitive-values-in-logs"
+    name: "Sanitize sensitive values in logs"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Never log raw URLs, filesystem paths, tokens, argv tails, or raw exception text for sensitive media/process/auth paths; log sanitized identifiers and reason codes."
+    llm:
+      prompt: "Never log raw URLs, filesystem paths, tokens, argv tails, or raw exception text for sensitive media/process/auth paths; log sanitized identifiers and reason codes."
+  - id: "ensure-delivery-fallback-notices-and-text-settlement"
+    name: "Ensure reliable fallback notices and deferred-text settlement"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When media/voice delivery fails or is unsupported, deliver user-visible dropped/fallback text through reliable paths without losing primary delivery semantics."
+    llm:
+      prompt: "When media/voice delivery fails or is unsupported, deliver user-visible dropped/fallback text through reliable paths without losing primary delivery semantics."
+  - id: "harden-docker-runtime-and-reproducibility"
+    name: "Preserve Docker hardening and reproducibility controls"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Docker changes must keep runtime hardening, TLS prerequisites, stage ARG correctness, required validation/prune steps, and digest-pinned images intact."
+    llm:
+      prompt: "Docker changes must keep runtime hardening, TLS prerequisites, stage ARG correctness, required validation/prune steps, and digest-pinned images intact."
+  - id: "stream-and-bind-model-config-cache-to-disk-content"
+    name: "Bind model-config cache to on-disk content"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Model-config hashing/caching must use bounded streaming and include current file-content hash plus static-token credentials in fingerprint invalidation."
+    llm:
+      prompt: "Model-config hashing/caching must use bounded streaming and include current file-content hash plus static-token credentials in fingerprint invalidation."
+  - id: "enforce-filesystem-realpath-containment"
+    name: "Enforce realpath containment for filesystem operations"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Recursive scans, rollback/prune/chmod, and file-target operations must use realpath containment checks and symlink-loop/race protections."
+    llm:
+      prompt: "Recursive scans, rollback/prune/chmod, and file-target operations must use realpath containment checks and symlink-loop/race protections."
+  - id: "use-git-end-of-options-for-untrusted-refs"
+    name: "Use git end-of-options for untrusted refs"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "When passing user-provided refs to git commands, use `--end-of-options` verification/checkout flows instead of pathspec separator semantics."
+    llm:
+      prompt: "When passing user-provided refs to git commands, use `--end-of-options` verification/checkout flows instead of pathspec separator semantics."
+  - id: "restrict-plugin-event-and-transcript-emission-surfaces"
+    name: "Restrict plugin event and transcript emission surfaces"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Plugin-facing emit APIs must prevent synthetic host transcript/event spoofing and allow only plugin-owned streams with host-authored attribution."
+    llm:
+      prompt: "Plugin-facing emit APIs must prevent synthetic host transcript/event spoofing and allow only plugin-owned streams with host-authored attribution."
+  - id: "preserve-active-registry-owned-state-on-replacement"
+    name: "Preserve active-registry state during replacement cleanup"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Registry replacement cleanup must remove only stale previous-registry records and preserve jobs/slots/state owned by the active replacement registry."
+    llm:
+      prompt: "Registry replacement cleanup must remove only stale previous-registry records and preserve jobs/slots/state owned by the active replacement registry."
+  - id: "enforce-session-slot-key-ownership-invariants"
+    name: "Enforce session slot key ownership invariants"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Session-entry projection must enforce reserved-key coverage and unique slot ownership across plugins to prevent collisions."
+    llm:
+      prompt: "Session-entry projection must enforce reserved-key coverage and unique slot ownership across plugins to prevent collisions."
+  - id: "use-utf8-byte-length-for-size-limits"
+    name: "Use UTF-8 byte length for size caps"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Enforce JSON/text payload size limits using UTF-8 byte length rather than character counts."
+    llm:
+      prompt: "Enforce JSON/text payload size limits using UTF-8 byte length rather than character counts."
+  - id: "limit-module-fallback-to-specific-not-found-cases"
+    name: "Limit module fallback to narrow not-found cases"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Require-to-fallback loaders must only trigger on intended module-not-found cases and must not mask unrelated dependency failures."
+    llm:
+      prompt: "Require-to-fallback loaders must only trigger on intended module-not-found cases and must not mask unrelated dependency failures."
+  - id: "use-symbol-markers-for-internal-payload-flags"
+    name: "Use private symbol keys for internal payload markers"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Store internal payload markers on module-private Symbols rather than string properties to prevent spoofing by untrusted payload input."
+    llm:
+      prompt: "Store internal payload markers on module-private Symbols rather than string properties to prevent spoofing by untrusted payload input."
+  - id: "sanitize-transcript-visible-prompts-of-internal-context"
+    name: "Strip internal runtime context from transcript-visible prompts"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Remove internal runtime-context wrapper blocks from transcript-visible prompts while preserving model-facing prompt text separately."
+    llm:
+      prompt: "Remove internal runtime-context wrapper blocks from transcript-visible prompts while preserving model-facing prompt text separately."
+  - id: "preserve-fallback-metadata-consistency"
+    name: "Keep fallback metadata fields consistent"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When marking responses as fallback-produced, keep companion metadata fields synchronized rather than partially updating only one field."
+    llm:
+      prompt: "When marking responses as fallback-produced, keep companion metadata fields synchronized rather than partially updating only one field."
+  - id: "match-and-update-only-strict-injected-time-lines"
+    name: "Update only strict injected time-header lines"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Current-time header updates must match the exact injected format and must not rewrite user-authored lines that merely start similarly."
+    llm:
+      prompt: "Current-time header updates must match the exact injected format and must not rewrite user-authored lines that merely start similarly."
+  - id: "record-idempotency-keys-after-persist-success"
+    name: "Record idempotency keys only after persist success"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Add message idempotency keys only after persistence succeeds so blocked writes do not poison dedupe state."
+    llm:
+      prompt: "Add message idempotency keys only after persistence succeeds so blocked writes do not poison dedupe state."
+  - id: "pin-third-party-github-actions-by-commit-sha"
+    name: "Pin third-party GitHub Actions by commit SHA"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Reference third-party GitHub Actions using immutable full commit SHAs rather than mutable tags or branches."
+    llm:
+      prompt: "Reference third-party GitHub Actions using immutable full commit SHAs rather than mutable tags or branches."
+  - id: "enforce-ci-shell-strict-mode"
+    name: "Use strict mode in CI shell scripts"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Bash workflow run steps should use strict shell options (for example `set -euo pipefail`) for fail-fast behavior."
+    llm:
+      prompt: "Bash workflow run steps should use strict shell options (for example `set -euo pipefail`) for fail-fast behavior."
+  - id: "verify-manual-checkout-with-repo-sentinel"
+    name: "Verify manual checkout with sentinel file"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Workflows that perform manual fetch/checkout must verify an expected repository sentinel file before proceeding."
+    llm:
+      prompt: "Workflows that perform manual fetch/checkout must verify an expected repository sentinel file before proceeding."
+  - id: "avoid-privileged-token-fallback-in-automation"
+    name: "Do not fall back to privileged maintainer tokens"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "If app-token credentials are unavailable for dispatch, skip safely with notice instead of falling back to maintainer credentials."
+    llm:
+      prompt: "If app-token credentials are unavailable for dispatch, skip safely with notice instead of falling back to maintainer credentials."
+  - id: "sanitize-and-truncate-forwarded-user-content"
+    name: "Sanitize and truncate forwarded user content"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "When forwarding issue/review/comment content to external automation payloads, include normalized truncated excerpts rather than full raw bodies."
+    llm:
+      prompt: "When forwarding issue/review/comment content to external automation payloads, include normalized truncated excerpts rather than full raw bodies."
